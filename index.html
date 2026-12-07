@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Sistem Informasi Manajemen Aset dan Inventaris Sekolah - SMAN 8 Pontianak">
+  <title>SIM Aset Sekolah | SMAN 8 Pontianak</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SA</div>
+        <div class="brand-copy"><strong>SIM ASET</strong><span>SEKOLAH</span></div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Tutup menu">×</button>
+      </div>
+      <div class="school-chip"><span class="school-dot"></span><div><strong>SMAN 8 Pontianak</strong><small>Inventaris & BMD Sekolah</small></div></div>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <div class="nav-label">MENU UTAMA</div>
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span><span>Ringkasan</span></button>
+        <button class="nav-link" data-page="assets"><span class="nav-icon">▦</span><span>Data Aset</span><span class="nav-count" id="navAssetCount">0</span></button>
+        <button class="nav-link" data-page="rooms"><span class="nav-icon">▤</span><span>Ruangan & KIR</span></button>
+        <button class="nav-link" data-page="kib"><span class="nav-icon">▥</span><span>KIB A–F</span></button>
+        <button class="nav-link" data-page="labels"><span class="nav-icon">▧</span><span>Cetak Label QR</span></button>
+        <div class="nav-label">TRANSAKSI ASET</div>
+        <button class="nav-link" data-page="documents"><span class="nav-icon">▣</span><span>Dokumen & BAST</span></button>
+        <button class="nav-link" data-page="disposals"><span class="nav-icon">⌫</span><span>Penghapusan Aset</span></button>
+        <button class="nav-link" data-page="mutations"><span class="nav-icon">⇄</span><span>Mutasi Barang</span></button>
+        <button class="nav-link" data-page="maintenance"><span class="nav-icon">⚒</span><span>Pemeliharaan</span></button>
+        <button class="nav-link" data-page="stocktake"><span class="nav-icon">✓</span><span>Stock Opname</span></button>
+        <button class="nav-link" data-page="loans"><span class="nav-icon">⇥</span><span>Peminjaman</span></button>
+        <button class="nav-link" data-page="supplies"><span class="nav-icon">▣</span><span>Persediaan</span></button>
+        <button class="nav-link" data-page="needs"><span class="nav-icon">＋</span><span>Rencana Kebutuhan</span></button>
+        <div class="nav-label">PENGELOLAAN</div>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span><span>Laporan</span></button>
+        <button class="nav-link" data-page="backup"><span class="nav-icon">⇧</span><span>Impor & Backup</span></button>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>Pengaturan</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-status"><span class="sync-light"></span><div><strong>Mode perangkat</strong><small>Data tersimpan di browser ini</small></div></div>
+        <div class="sidebar-version">SIM Aset v1.0 · GitHub Pages</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+          <div class="breadcrumb"><span>SIM Aset</span><b>/</b><strong id="pageCrumb">Ringkasan</strong></div>
+        </div>
+        <div class="topbar-right">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Cari nama barang, ID, ruangan..."><kbd>⌘ K</kbd></label>
+          <button class="icon-btn help-btn" id="helpButton" title="Panduan singkat">?</button>
+          <div class="user-avatar" title="Administrator">A</div>
+        </div>
+      </header>
+      <section class="content" id="view" aria-live="polite">
+        <div class="loading-state"><div class="spinner"></div><p>Menyiapkan aplikasi aset...</p></div>
+      </section>
+      <footer class="app-footer"><span>© <span id="yearNow"></span> SIM Aset Sekolah</span><span>Pengelolaan aset lebih tertib, cepat, dan terdokumentasi.</span></footer>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+</body>
+</html>
